@@ -1,85 +1,306 @@
-/* Hero.module.css */
+/* src/components/Hero.module.css */
 
-.heroContainer {
-    height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative; /* IMPORTANTE: Para contener el fondo absoluto */
+.heroWrapper {
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  padding: 92px clamp(24px, 3.6vw, 52px) clamp(44px, 6.5vh, 68px);
+  display: flex;
+  background: transparent;
+}
+
+.heroCard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(24px, 3vw, 38px);
+  border: none;
+  overflow: visible;
+  box-shadow:
+    0 22px 54px rgba(34, 34, 34, 0.16),
+    0 6px 18px rgba(92, 18, 25, 0.1);
+}
+
+.heroBgClip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(
+      circle at 18% 82%,
+      rgba(225, 225, 225, 0.62) 0%,
+      rgba(225, 225, 225, 0.25) 38%,
+      transparent 68%
+    ),
+    linear-gradient(
+      105deg,
+      rgba(225, 225, 225, 0.14) 0%,
+      rgba(225, 225, 225, 0.02) 55%,
+      rgba(92, 18, 25, 0.16) 100%
+    );
+  pointer-events: none;
+}
+
+/* --- DISTRIBUCIÓN INTERNA --- */
+.heroGrid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding: clamp(1.75rem, 3.2vw, 3rem);
+  padding-bottom: 0;
+  overflow: visible;
+}
+
+/* --- COLUMNA IZQUIERDA --- */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: clamp(1.75rem, 3.2vw, 3rem);
+  gap: 2rem;
+  position: relative;
+  z-index: 4;
+}
+
+/* Isla Glass compacta para el logo */
+.logoBadge {
+  height: 56px;
+  padding: 0 1.65rem;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(225, 225, 225, 0.28);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    0 10px 28px rgba(34, 34, 34, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.brandLogo {
+  height: 108px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Bloque inferior */
+.sloganBlock {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
+}
+
+.sloganTag {
+  display: inline-flex;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(225, 225, 225, 0.78);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--color-red);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow:
+    0 4px 14px rgba(34, 34, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Titular de un solo color con animación por palabras al cargar */
+.sloganTitle {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.32em;
+  row-gap: 0.06em;
+  font-size: clamp(1.75rem, 2.95vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text-dark);
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.65);
+}
+
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.wordInner {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(115%);
+  animation: wordReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sloganActions {
+  margin-top: 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+}
+
+/* Botón con el mismo estilo glass claro + texto vinotinto que el tag */
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(225, 225, 225, 0.8);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--color-red);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow:
+    0 8px 22px rgba(34, 34, 34, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition:
+    background var(--transition-smooth),
+    color var(--transition-smooth),
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.primaryCta:hover {
+  background: var(--color-red);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(92, 18, 25, 0.34);
+}
+
+.ctaIcon {
+  font-size: 1.05rem;
+  transition: transform var(--transition-fast);
+}
+
+.primaryCta:hover .ctaIcon {
+  transform: translate(2px, 2px);
+}
+
+/* --- COLUMNA DERECHA: PERSONA MÁS GRANDE Y CORRIDA A LA IZQUIERDA --- */
+.rightColumn {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.personStage {
+  position: absolute;
+  bottom: 0;
+  /* Valor positivo la acerca hacia la izquierda dentro del banner */
+  right: clamp(24px, 6vw, 110px);
+  /* Más grande para ocupar bien la altura del Hero */
+  width: clamp(460px, 46vw, 700px);
+  height: 128%;
+  z-index: 3;
+  will-change: transform, opacity, filter;
+  animation: personEntrance 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.personImage {
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(-10px 14px 26px rgba(34, 34, 34, 0.28));
+  user-select: none;
+  pointer-events: none;
+}
+
+/* --- ANIMACIONES DE CARGUE --- */
+@keyframes personEntrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(32px, 28px, 0) scale(0.95);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes wordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(115%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 960px) {
+  .heroWrapper {
+    height: auto;
+    min-height: auto;
+    padding: 86px 14px 36px;
+  }
+
+  .heroCard {
+    border-radius: 24px;
     overflow: hidden;
-    /* background-color: #ffffff;  <-- BORRA O COMENTA ESTA LÍNEA */
-    background-color: #000; /* Pon un fondo negro base por si tarda en cargar el efecto */
- 
   }
-  
-  /* NUEVO: El contenedor para el efecto LightPillar */
-  .backgroundWrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0; /* Al fondo */
-    opacity: 0.8; /* Opcional: si quieres que sea un poco más sutil */
-  }
-  
-  /* Aseguramos que el texto esté sobre el fondo */
-  .contentWrapper {
-    max-width: 900px;
-    position: relative; /* Para que z-index funcione */
-    z-index: 10;        /* Encima del fondo */
-    text-align: center;
-    padding: 0 20px;
-  }
-  
-  /* --- AJUSTE DE COLORES DE TEXTO --- */
-  /* Como el fondo ahora es oscuro con luces rojas, necesitamos texto claro */
-  
-  .mainTitle {
-    font-size: 5rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -2px;
-    margin-bottom: 1.5rem;
-    color: #ffffff; /* Texto blanco */
-  }
-  
-  .highlight {
-    color: #f70808; /* Usamos el mismo rojo intenso del pilar */
-    text-shadow: 0 0 20px rgba(247, 8, 8, 0.5); /* Un pequeño resplandor rojo */
-  }
-  
-  .subtitle {
-    font-size: 1.5rem;
-    color: #e0e0e0; /* Gris muy claro */
-    font-weight: 500;
-    margin-bottom: 3rem;
-  }
-  
-  /* Botón blanco para que resalte */
-  .primaryButton {
-    background-color: #ffffff;
-    color: #000000;
-    padding: 1rem 2.5rem;
-    border-radius: 50px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform 0.2s, background-color 0.2s, color 0.2s;
-    display: inline-block;
-  }
-  
-  .primaryButton:hover {
-    transform: scale(1.05);
-    background-color: #bf1616; /* Al pasar el mouse, se vuelve rojo */
-    color: white;
-  }
-  
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .mainTitle { font-size: 3rem; }
-    .subtitle { font-size: 1.1rem; }
-    
+  .heroGrid {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    padding-bottom: 0;
+    gap: 1.5rem;
   }
+
+  .leftColumn {
+    padding-bottom: 0;
+    gap: 1.5rem;
+  }
+
+  .personStage {
+    position: relative;
+    right: 0;
+    width: 100%;
+    height: 400px;
+    margin-inline: auto;
+  }
+}

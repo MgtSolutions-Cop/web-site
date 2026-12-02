@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
-import SplitServices from "@/components/SplitServices";
+import TrustBar from "@/components/TrustBar";
+import DocumentManagementSection from "@/components/DocumentManagementSection";
 import FeaturesGrid from "@/components/FeaturesGrid";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
@@ -10,7 +11,8 @@ export default function Home() {
     <div style={{ paddingTop: '8px', paddingLeft: '5px', paddingRight: '5px' }}>
      <Hero/>
      <div id="servicios">
-        <SplitServices />
+        <TrustBar/>
+        <DocumentManagementSection />
         <FeaturesGrid />
         <Contact />
         <Footer />
