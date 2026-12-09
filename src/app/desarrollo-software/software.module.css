@@ -1,32 +1,61 @@
+/* Página Desarrollo de Software — modo claro con la paleta de globals.css */
+
 .mainContainer {
-  background-color: #050505;
-  color: white;
+  color: var(--color-text-dark);
   min-height: 100vh;
-  padding-top: 80px;
+  padding-top: var(--navbar-height);
 }
 
 /* --- HERO --- */
 .hero {
-  padding: 6rem 2rem 4rem 2rem;
+  position: relative;
+  margin: 0 5px;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  background: radial-gradient(circle at center, #111 0%, #050505 70%);
+  padding: 5rem 2rem 4rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border-dark);
+  background: #f4f4f4; /* respaldo si el navegador no soporta WebGPU */
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Velo suave para que el texto se lea sobre la animación */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(244, 244, 244, 0.72) 0%, rgba(244, 244, 244, 0.2) 55%, transparent 80%);
 }
 
 .heroContent {
+  position: relative;
+  z-index: 2;
   max-width: 900px;
   margin: 0 auto;
 }
 
-/* La etiqueta "Compilando" */
 .statusBadge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(158, 22, 22, 0.1);
-  border: 1px solid rgba(158, 22, 22, 0.3);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-red);
   padding: 0.5rem 1rem;
-  border-radius: 50px;
-  color: #9e1616;
+  border-radius: var(--radius-pill);
+  color: var(--color-red);
   font-family: monospace;
   font-size: 1rem;
   margin-bottom: 2rem;
@@ -39,79 +68,159 @@
 
 @keyframes blink { 50% { opacity: 0; } }
 
-/* --- NUEVOS ESTILOS PARA LA MARQUESINA DE TECNOLOGÍAS --- */
+.title {
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.redText { color: var(--color-red); }
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0 3rem;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.95rem 1.9rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.primaryBtn {
+  background: var(--color-red);
+  color: var(--color-white);
+  box-shadow: 0 10px 24px rgba(92, 18, 25, 0.28);
+}
+
+.primaryBtn:hover {
+  background: var(--color-red-hover);
+  transform: translateY(-3px);
+}
+
+.secondaryBtn {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-dark);
+  color: var(--color-text-dark);
+}
+
+.secondaryBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* --- MARQUESINA DE TECNOLOGÍAS --- */
 .marqueeContainer {
   width: 100%;
-  max-width: 500px; /* Un poco más pequeña que el título */
-  margin: 0 auto 2rem auto; /* Centrado y con espacio abajo */
+  max-width: 620px;
+  margin: 0 auto;
   overflow: hidden;
-  position: relative;
-  /* Efecto de desvanecimiento en los bordes */
   mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
 }
 
 .marqueeTrack {
   display: flex;
-  gap: 3rem; /* Espacio entre logos */
+  gap: 3rem;
   width: max-content;
-  /* Animación de desplazamiento continuo */
-  animation: scroll 15s linear infinite;
+  animation: scroll 24s linear infinite;
 }
 
 .techItem {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #ccc;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
   font-weight: 600;
-  white-space: nowrap; /* Evita que el texto se rompa */
+  white-space: nowrap;
 }
 
 .techIcon {
-  font-size: 1.8rem; /* Tamaño de los logos */
-  color: #fff; /* Logos en blanco brillante */
+  font-size: 1.7rem;
+  color: var(--color-text-dark);
 }
 
 @keyframes scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    /* Se mueve exactamente la mitad, creando un loop perfecto */
-    transform: translateX(-50%);
-  }
-}
-/* --------------------------------------------------------- */
-
-.title {
-  font-size: 3.5rem;
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-.redText { color: #9e1616; }
+/* --- CIFRAS --- */
+.statsSection {
+  padding: 3rem 2rem 1rem;
+}
 
-.subtitle {
-  font-size: 1.2rem;
-  color: #888;
-  max-width: 700px;
+.statsGrid {
+  max-width: 1100px;
   margin: 0 auto;
-  line-height: 1.6;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
 }
 
-/* --- SECCIÓN PROMETEO (Highlight) --- */
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.75rem 1rem;
+  text-align: center;
+}
+
+.statItem + .statItem {
+  border-left: 1px solid var(--glass-border-dark);
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-red);
+  line-height: 1.1;
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-top: 0.35rem;
+}
+
+/* --- SECCIÓN PROMETEO --- */
 .prometeoSection {
   padding: 4rem 2rem;
   display: flex;
   justify-content: center;
+  scroll-margin-top: var(--navbar-height);
 }
 
 .prometeoContainer {
-  background: linear-gradient(135deg, #0f0f0f 0%, #1a0505 100%);
-  border: 1px solid #333;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border);
   border-radius: 30px;
   max-width: 1100px;
   width: 100%;
@@ -122,10 +231,9 @@
   align-items: center;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 50px -10px rgba(0,0,0,0.5);
+  box-shadow: var(--glass-shadow);
 }
 
-/* Brillo rojo sutil detrás */
 .prometeoContainer::before {
   content: '';
   position: absolute;
@@ -133,18 +241,21 @@
   left: -20%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(158, 22, 22, 0.15) 0%, rgba(0,0,0,0) 70%);
+  background: radial-gradient(circle, var(--color-red-glow) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
 }
+
+.prometeoContent,
+.prometeoVisual { position: relative; }
 
 .prometeoBadge {
   display: inline-block;
   font-size: 0.75rem;
   letter-spacing: 3px;
   font-weight: 800;
-  background: #fff;
-  color: #000;
+  background: var(--color-red);
+  color: var(--color-white);
   padding: 4px 10px;
   border-radius: 4px;
   margin-bottom: 1.5rem;
@@ -159,70 +270,59 @@
   margin-bottom: 0.5rem;
 }
 
-.fireIcon { color: #ff4d4d; }
-.versionText { 
-  font-size: 1rem; 
-  background: #333; 
-  padding: 2px 8px; 
-  border-radius: 5px; 
-  vertical-align: middle; 
-  opacity: 0.7;
+.fireIcon { color: var(--color-red); }
+
+.versionText {
+  font-size: 1rem;
+  background: var(--color-gray);
+  color: var(--color-text-muted);
+  padding: 2px 8px;
+  border-radius: 5px;
 }
 
 .prometeoSubtitle {
   font-size: 1.5rem;
-  color: #ccc;
+  color: var(--color-text-muted);
   font-weight: 400;
   margin-bottom: 1.5rem;
 }
 
 .prometeoDesc {
-  color: #999;
   line-height: 1.6;
   margin-bottom: 2rem;
 }
 
-.prometeoDesc strong { color: white; }
+.prometeoDesc strong { color: var(--color-text-dark); }
 
-.prometeoFeatures {
-  list-style: none;
-  margin-bottom: 2.5rem;
-}
+.prometeoFeatures { margin-bottom: 2.5rem; }
 
 .prometeoFeatures li {
-  margin-bottom: 0.8rem;
-  font-size: 1rem;
-  color: #ccc;
-}
-
-.prometeoBtn {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
-  background: #9e1616;
-  color: white;
-  padding: 1rem 2rem;
-  border-radius: 50px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.2s, background 0.2s;
+  margin-bottom: 0.8rem;
+  color: var(--color-text-muted);
 }
 
-.prometeoBtn:hover {
-  background: #c91b1b;
-  transform: translateY(-3px);
+.prometeoFeatures li svg {
+  color: var(--color-red);
+  flex-shrink: 0;
+  margin-top: 4px;
 }
 
-/* Visual (Code Window) */
+.prometeoFeatures strong { color: var(--color-text-dark); }
+
+/* Ventana de código: se mantiene oscura como un editor real */
 .codeWindow {
-  background: #080808;
-  border: 1px solid #222;
-  border-radius: 10px;
+  background: #1b1b1f;
+  border: 1px solid rgba(34, 34, 34, 0.2);
+  border-radius: 14px;
   padding: 1.5rem;
   font-family: monospace;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  transform: rotate(2deg); /* Un toque "desordenado" cool */
-  transition: transform 0.3s;
+  color: #e6e6e6;
+  box-shadow: 0 24px 50px rgba(34, 34, 34, 0.22);
+  transform: rotate(2deg);
+  transition: transform var(--transition-smooth);
 }
 
 .prometeoContainer:hover .codeWindow {
@@ -231,120 +331,289 @@
 
 .windowHeader {
   display: flex;
+  align-items: center;
   gap: 8px;
   margin-bottom: 1rem;
 }
+
+.windowTitle {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #8a8a8a;
+}
+
 .dotRed, .dotYellow, .dotGreen { width: 10px; height: 10px; border-radius: 50%; }
 .dotRed { background: #ff5f56; }
 .dotYellow { background: #ffbd2e; }
 .dotGreen { background: #27c93f; }
 
-.windowBody code { font-size: 0.9rem; line-height: 1.5; }
+.windowBody code { font-size: 0.9rem; line-height: 1.6; }
 .cPurple { color: #c678dd; }
 .cBlue { color: #61afef; }
 .cYellow { color: #e5c07b; }
 .cGreen { color: #98c379; }
 .cRed { color: #e06c75; }
 
-/* --- SERVICIOS GRID --- */
-.servicesSection {
-  padding: 6rem 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
+/* --- ENCABEZADOS DE SECCIÓN --- */
 .sectionHeader {
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-red);
+  background: var(--color-red-soft);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
 }
 
 .sectionHeader h2 {
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 800;
   margin-bottom: 1rem;
 }
 
-.sectionHeader p { color: #888; }
+/* --- SERVICIOS --- */
+.servicesSection,
+.processSection {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
 }
 
 .card {
-  background: #0a0a0a;
-  border: 1px solid #222;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
   padding: 2rem;
-  border-radius: 20px;
-  transition: all 0.3s;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth);
 }
 
 .card:hover {
-  border-color: #444;
   transform: translateY(-5px);
+  box-shadow: var(--glass-shadow-hover);
+  border-color: var(--glass-border-red);
 }
 
 .iconBox {
-  font-size: 2rem;
-  color: #fff;
-  margin-bottom: 1.5rem;
-  background: #1a1a1a;
+  font-size: 1.8rem;
+  color: var(--color-red);
+  background: var(--color-red-soft);
   display: inline-flex;
-  padding: 15px;
+  padding: 14px;
   border-radius: 12px;
+  margin-bottom: 1.5rem;
+  transition: background var(--transition-smooth), color var(--transition-smooth);
+}
+
+.card:hover .iconBox {
+  background: var(--color-red);
+  color: var(--color-white);
 }
 
 .card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .card p {
-  color: #999;
   line-height: 1.6;
   font-size: 0.95rem;
 }
 
-.ctaFooter {
-  text-align: center;
-  margin-top: 5rem;
-  padding-top: 3rem;
-  border-top: 1px solid #1a1a1a;
+/* --- ÓRBITA DE SERVICIOS --- */
+.orbitWrap {
+  max-width: 900px;
+  margin: -1rem auto 3.5rem;
 }
 
-.ctaFooter h3 { margin-bottom: 1.5rem; font-size: 1.8rem; }
+/* Las clases del componente son globales: se apuntan desde aquí con :global */
+.orbit :global(.orbit-item-inner) {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  color: var(--color-red);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background var(--transition-smooth), color var(--transition-smooth);
+}
+
+.orbit :global(.orbit-item:hover .orbit-item-inner) {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.orbitCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.orbitCenterCode {
+  font-family: monospace;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 700;
+  color: var(--color-red);
+  line-height: 1;
+}
+
+.orbitCenterLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* --- PROCESO --- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-subtle);
+  border: 1px dashed rgba(92, 18, 25, 0.22);
+}
+
+.stepNumber {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: rgba(92, 18, 25, 0.12);
+  line-height: 1;
+}
+
+.stepIcon {
+  font-size: 1.6rem;
+  color: var(--color-white);
+  background: var(--color-red);
+  display: inline-flex;
+  padding: 12px;
+  border-radius: 50%;
+  margin-bottom: 1.25rem;
+}
+
+.step h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.step p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* --- CTA --- */
+.ctaSection {
+  padding: 2rem 2rem 6rem;
+}
+
+.ctaBox {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3.5rem 2rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-red) 0%, var(--color-red-deep) 100%);
+  color: var(--color-white);
+  box-shadow: 0 24px 50px rgba(92, 18, 25, 0.3);
+}
+
+.ctaBox h3 {
+  color: var(--color-white);
+  font-size: 1.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.ctaBox p { color: rgba(255, 255, 255, 0.8); }
+
+.ctaChecks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  margin: 1.5rem 0 2rem;
+  font-size: 0.95rem;
+}
+
+.ctaChecks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 
 .ctaLink {
-  color: #9e1616;
-  font-size: 1.2rem;
-  font-weight: 700;
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  transition: gap 0.3s;
+  background: var(--color-white);
+  color: var(--color-red);
+  padding: 0.95rem 2rem;
+  border-radius: var(--radius-pill);
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: gap var(--transition-fast), transform var(--transition-fast);
 }
 
-.ctaLink:hover { gap: 15px; }
+.ctaLink:hover {
+  gap: 15px;
+  transform: translateY(-2px);
+}
 
-/* RESPONSIVE */
+/* --- RESPONSIVE --- */
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 900px) {
   .prometeoContainer {
     grid-template-columns: 1fr;
     text-align: center;
-    padding: 2rem;
+    padding: 2.5rem 1.5rem;
   }
-  
-  .prometeoTitle { justify-content: center; font-size: 2.5rem; }
-  
-  .prometeoVisual { display: none; /* Ocultamos el código visual en móviles para ahorrar espacio */ }
-  
-  .title { font-size: 2.5rem; }
 
-  /* Ajuste para la marquesina en móviles */
-  .marqueeContainer {
-    max-width: 90%; 
-  }
+  .prometeoTitle { justify-content: center; font-size: 2.5rem; }
+  .prometeoFeatures li { justify-content: center; text-align: left; }
+  .prometeoVisual { display: none; }
+
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+  .statItem:nth-child(3) { border-left: none; }
+  .statItem:nth-child(n + 3) { border-top: 1px solid var(--glass-border-dark); }
+}
+
+@media (max-width: 600px) {
+  .hero { min-height: 540px; padding: 4rem 1.25rem 3rem; }
+  .grid,
+  .steps { grid-template-columns: 1fr; }
+  .marqueeContainer { max-width: 90%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack,
+  .blink { animation: none; }
 }
