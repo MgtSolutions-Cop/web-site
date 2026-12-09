@@ -1,8 +1,8 @@
 'use client';
-import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
-import { useEffect, useRef } from 'react';
 
-import './Iridescence.css';
+import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
+import { useEffect, useRef, type HTMLAttributes } from 'react';
+import styles from './Iridescence.module.css';
 
 const vertexShader = `
 attribute vec2 uv;
@@ -12,7 +12,7 @@ varying vec2 vUv;
 
 void main() {
   vUv = uv;
-  gl_Position = vec4(position, 0, 1);
+  gl_Position = vec4(position, 0.0, 1.0);
 }
 `;
 
@@ -20,7 +20,9 @@ const fragmentShader = `
 precision highp float;
 
 uniform float uTime;
-uniform vec3 uColor;
+uniform vec3 uColorPrimary;
+uniform vec3 uColorSecondary;
+uniform float uBalance;
 uniform vec3 uResolution;
 uniform vec2 uMouse;
 uniform float uAmplitude;
@@ -34,85 +36,96 @@ void main() {
 
   uv += (uMouse - vec2(0.5)) * uAmplitude;
 
-  float d = -uTime * 0.5 * uSpeed;
+  float d = -uTime * 0.45 * uSpeed;
   float a = 0.0;
   for (float i = 0.0; i < 8.0; ++i) {
     a += cos(i - d - a * uv.x);
     d += sin(uv.y * i + a);
   }
-  d += uTime * 0.5 * uSpeed;
-  vec3 col = vec3(cos(uv * vec2(d, a)) * 0.6 + 0.4, cos(a + d) * 0.5 + 0.5);
-  col = cos(col * cos(vec3(d, a, 2.5)) * 0.5 + 0.5) * uColor;
+  d += uTime * 0.45 * uSpeed;
+
+  // Ondas líquidas normalizadas entre 0 y 1
+  float waveA = cos(uv.x * d + a * 0.5) * 0.5 + 0.5;
+  float waveB = sin(uv.y * a - d * 0.5) * 0.5 + 0.5;
+  float waveC = cos(a + d) * 0.5 + 0.5;
+
+  // Campo escalar único para evitar colores arcoíris
+  float field = waveA * 0.45 + waveB * 0.35 + waveC * 0.20;
+
+  // Transición fluida entre vinotinto (#5c1219) y gris principal (#e1e1e1)
+  float mixMask = smoothstep(uBalance - 0.22, uBalance + 0.32, field);
+  vec3 col = mix(uColorSecondary, uColorPrimary, mixMask);
+
+  // Profundidad sutil dentro de los pliegues vinotinto
+  float deepFold = 1.0 - smoothstep(0.0, uBalance, field);
+  col = mix(col, uColorSecondary * 0.62, deepFold * 0.45);
+
+  // Reflejo blanco tipo cristal en las crestas más claras
+  float sheen = smoothstep(0.72, 0.96, field * waveC);
+  col = mix(col, vec3(1.0), sheen * 0.55);
+
   gl_FragColor = vec4(col, 1.0);
 }
 `;
 
-// Función para convertir HEX a RGB normalizado (0-1)
-const hexToNormalizedRgb = (hex: string): [number, number, number] => {
-  // Remover el # si existe
-  hex = hex.replace(/^#/, '');
-  
-  // Manejar formatos de 3 o 6 caracteres
-  if (hex.length === 3) {
-    hex = hex.split('').map(c => c + c).join('');
+const isValidHex = (color: string): boolean =>
+  /^#([A-Fa-f0-9]{3}){1,2}$/.test(color);
+
+const hexToNormalizedRgb = (
+  hex: string,
+  fallback: [number, number, number]
+): [number, number, number] => {
+  if (!isValidHex(hex)) return fallback;
+  let clean = hex.replace(/^#/, '');
+  if (clean.length === 3) {
+    clean = clean.split('').map((c) => c + c).join('');
   }
-  
-  // Convertir a valores RGB
-  const r = parseInt(hex.substring(0, 2), 16) / 255;
-  const g = parseInt(hex.substring(2, 4), 16) / 255;
-  const b = parseInt(hex.substring(4, 6), 16) / 255;
-  
-  return [r, g, b];
+  return [
+    parseInt(clean.substring(0, 2), 16) / 255,
+    parseInt(clean.substring(2, 4), 16) / 255,
+    parseInt(clean.substring(4, 6), 16) / 255,
+  ];
 };
 
-// Función para validar si es un color HEX válido
-const isValidHex = (color: string): boolean => {
-  return /^#([A-Fa-f0-9]{3}){1,2}$/.test(color);
-};
-
-interface IridescenceProps {
-  color?: string; // Ahora acepta string HEX
+interface IridescenceProps extends HTMLAttributes<HTMLDivElement> {
+  primaryColor?: string;
+  secondaryColor?: string;
+  /** 0.28 = domina mucho el gris | 0.48 = más protagonismo vinotinto */
+  colorBalance?: number;
   speed?: number;
   amplitude?: number;
   mouseReact?: boolean;
 }
 
 export default function Iridescence({
-  color = '#ffffff', // Valor por defecto blanco en HEX
-  speed = 1.0,
+  primaryColor = '#e1e1e1',
+  secondaryColor = '#5c1219',
+  colorBalance = 0.38,
+  speed = 0.7,
   amplitude = 0.1,
   mouseReact = true,
+  className = '',
   ...rest
 }: IridescenceProps) {
   const ctnDom = useRef<HTMLDivElement>(null);
   const mousePos = useRef({ x: 0.5, y: 0.5 });
 
   useEffect(() => {
-    if (!ctnDom.current) return;
     const ctn = ctnDom.current;
-    const renderer = new Renderer();
+    if (!ctn) return;
+
+    const renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio, 2) });
     const gl = renderer.gl;
-    gl.clearColor(1, 1, 1, 1);
+    gl.clearColor(0.882, 0.882, 0.882, 1);
+
+    const primaryRgb = hexToNormalizedRgb(primaryColor, [0.882, 0.882, 0.882]);
+    const secondaryRgb = hexToNormalizedRgb(secondaryColor, [0.361, 0.071, 0.098]);
 
     let program: Program;
 
-    // Validar y convertir el color HEX
-    let normalizedColor: [number, number, number];
-    try {
-      if (!isValidHex(color)) {
-        console.warn(`Color HEX inválido: "${color}". Usando blanco por defecto.`);
-        normalizedColor = [1, 1, 1]; // Blanco por defecto
-      } else {
-        normalizedColor = hexToNormalizedRgb(color);
-      }
-    } catch (error) {
-      console.error('Error convirtiendo color HEX:', error);
-      normalizedColor = [1, 1, 1]; // Blanco por defecto en caso de error
-    }
-
     function resize() {
-      const scale = 1;
-      renderer.setSize(ctn.offsetWidth * scale, ctn.offsetHeight * scale);
+      if (!ctn) return;
+      renderer.setSize(ctn.offsetWidth, ctn.offsetHeight);
       if (program) {
         program.uniforms.uResolution.value = new Color(
           gl.canvas.width,
@@ -121,8 +134,6 @@ export default function Iridescence({
         );
       }
     }
-    window.addEventListener('resize', resize, false);
-    resize();
 
     const geometry = new Triangle(gl);
     program = new Program(gl, {
@@ -130,15 +141,24 @@ export default function Iridescence({
       fragment: fragmentShader,
       uniforms: {
         uTime: { value: 0 },
-        uColor: { value: new Color(...normalizedColor) },
+        uColorPrimary: { value: new Color(...primaryRgb) },
+        uColorSecondary: { value: new Color(...secondaryRgb) },
+        uBalance: { value: colorBalance },
         uResolution: {
-          value: new Color(gl.canvas.width, gl.canvas.height, gl.canvas.width / gl.canvas.height)
+          value: new Color(
+            gl.canvas.width || 1,
+            gl.canvas.height || 1,
+            (gl.canvas.width || 1) / (gl.canvas.height || 1)
+          ),
         },
         uMouse: { value: new Float32Array([mousePos.current.x, mousePos.current.y]) },
         uAmplitude: { value: amplitude },
-        uSpeed: { value: speed }
-      }
+        uSpeed: { value: speed },
+      },
     });
+
+    resize();
+    window.addEventListener('resize', resize, false);
 
     const mesh = new Mesh(gl, { geometry, program });
     let animateId: number;
@@ -152,6 +172,7 @@ export default function Iridescence({
     ctn.appendChild(gl.canvas);
 
     function handleMouseMove(e: MouseEvent) {
+      if (!ctn) return;
       const rect = ctn.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const y = 1.0 - (e.clientY - rect.top) / rect.height;
@@ -159,6 +180,7 @@ export default function Iridescence({
       program.uniforms.uMouse.value[0] = x;
       program.uniforms.uMouse.value[1] = y;
     }
+
     if (mouseReact) {
       ctn.addEventListener('mousemove', handleMouseMove);
     }
@@ -169,10 +191,18 @@ export default function Iridescence({
       if (mouseReact) {
         ctn.removeEventListener('mousemove', handleMouseMove);
       }
-      ctn.removeChild(gl.canvas);
+      if (ctn.contains(gl.canvas)) {
+        ctn.removeChild(gl.canvas);
+      }
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [color, speed, amplitude, mouseReact]);
+  }, [primaryColor, secondaryColor, colorBalance, speed, amplitude, mouseReact]);
 
-  return <div ref={ctnDom} className="iridescence-container" {...rest} />;
+  return (
+    <div
+      ref={ctnDom}
+      className={`${styles.iridescenceContainer} ${className}`}
+      {...rest}
+    />
+  );
 }

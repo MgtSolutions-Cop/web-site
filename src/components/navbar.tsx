@@ -1,75 +1,129 @@
-'use client'; 
+'use client';
 
-import { useState } from 'react';
-import styles from "./Navbar.module.css"; // Asegúrate de que la ruta sea correcta
-import Link from "next/link";
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import styles from './Navbar.module.css';
+import SplitText from '../componentsReact/SplitText';
+const NAV_LINKS = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Gestión Documental', href: '/gestion-documental' },
+  { label: 'Software', href: '/desarrollo-software' },
+  { label: 'Prometeo', href: '/desarrollo-software#prometeo' },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
 
-  // Función para cerrar el menú al hacer clic en un enlace
   const closeMenu = () => setIsOpen(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
-      {/* BARRA FLOTANTE PRINCIPAL */}
-      <nav className={styles.navWrapper}>
-        
-        {/* ISLA 1: LOGO (AHORA CLICKEABLE) */}
-        <div className={styles.pillContainer}>
-          {/* Envolvemos en Link para ir al inicio */}
-          <Link href="/" className={styles.logoLink} onClick={closeMenu}>
-             <div className={styles.logo}>MGD BITFORGE</div>
+      <nav
+        className={`${styles.navWrapper} ${isScrolled ? styles.scrolled : ''}`}
+        aria-label="Navegación principal"
+      >
+        {/* GRUPO IZQUIERDO: ISLA ICONO + ISLA MENÚ */}
+        <div className={styles.leftGroup}>
+          <Link
+            href="/"
+            className={styles.logoPill}
+            onClick={closeMenu}
+            aria-label="MGD Bitforge - Ir al inicio"
+          >
+            {/* Cambia "/icono.png" por el nombre exacto de tu archivo en /public */}
+            <Image
+              src="/iconomgd.png"
+              alt="MGD Bitforge"
+              width={30}
+              height={30}
+              className={styles.logoIcon}
+              priority
+            />
           </Link>
+
+          <ul className={styles.navPill}>
+            {NAV_LINKS.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className={`${styles.navLink} ${isActive ? styles.activeLink : ''}`}
+                  >
+                    <SplitText
+                      text={item.label}
+                      tag="span"
+                      splitType="chars"
+                      effect="rise"
+                      trigger="hover"
+                      hoverEffect="wave"
+                      accentColor="#5c1219"
+                      mask={true}
+                      delay={22}
+                      duration={0.4}
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        {/* ISLA 2: MENU CENTRAL (Desktop) */}
-        <ul className={styles.navPill}>
-          <li><Link href="/">Inicio</Link></li>
-          {/* Eliminé "Servicios" porque ya está detallado en los otros links, 
-              pero si lo quieres mantener, descomenta la línea de abajo */}
-          {/* <li><Link href="/servicios">Servicios</Link></li> */}
-          <li><Link href="/gestion-documental">Gestión Documental</Link></li>
-          <li><Link href="/desarrollo-software">Software</Link></li>
-          {/* Prometeo ahora lleva a la sección específica */}
-          <li><Link href="/desarrollo-software">Prometeo</Link></li>
-        </ul>
-
-        {/* ISLA 3: BOTÓN + MENU HAMBURGUESA */}
-        <div className={styles.rightPillContainer}>
-          
-          {/* BOTÓN CONTACTARME INTELIGENTE */}
-          {/* Lleva al ID #contacto en la home */}
-          <Link href="/#contacto" className={styles.ctaPill}>
-            Contactarme
+        {/* DERECHA: CTA ÚNICO (SIN DOBLE ÓVALO) + HAMBURGUESA MÓVIL */}
+        <div className={styles.rightActions}>
+          <Link href="/#contacto" className={styles.ctaPill} onClick={closeMenu}>
+            <span className={styles.ctaTextTrack}>
+              <span className={styles.ctaTextPrimary}>Contactar</span>
+              <span className={styles.ctaTextSecondary} aria-hidden="true">
+                Contactar
+              </span>
+            </span>
+            <FiArrowUpRight className={styles.ctaIcon} aria-hidden="true" />
           </Link>
 
-          {/* Botón Hamburguesa (Solo móvil) */}
-          <button 
-            className={styles.hamburger} 
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+          <button
+            type="button"
+            className={styles.hamburger}
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isOpen}
           >
-            {isOpen ? (
-              // Icono X
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            ) : (
-              // Icono Hamburguesa
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-            )}
+            {isOpen ? <FiX size={22} /> : <FiMenu size={22} />}
           </button>
         </div>
       </nav>
 
-      {/* MENÚ DESPLEGABLE MÓVIL (Overlay) */}
+      {/* MENÚ DESPLEGABLE MÓVIL (GLASS) */}
       <div className={`${styles.mobileMenuOverlay} ${isOpen ? styles.open : ''}`}>
         <ul className={styles.mobileLinks}>
-          <li><Link href="/" onClick={closeMenu}>Inicio</Link></li>
-          <li><Link href="/gestion-documental" onClick={closeMenu}>Gestión Documental</Link></li>
-          <li><Link href="/desarrollo-software" onClick={closeMenu}>Software</Link></li>
-          <li><Link href="/desarrollo-software" onClick={closeMenu}>Prometeo</Link></li>
-          {/* Contacto también en el menú móvil para fácil acceso */}
-          <li><Link href="/#contacto" onClick={closeMenu} className={styles.mobileCta}>Contactarme</Link></li>
+          {NAV_LINKS.map((item) => (
+            <li key={item.label}>
+              <Link
+                href={item.href}
+                onClick={closeMenu}
+                className={pathname === item.href ? styles.mobileActive : ''}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/#contacto" onClick={closeMenu} className={styles.mobileCta}>
+              Contactarme
+            </Link>
+          </li>
         </ul>
       </div>
     </>
