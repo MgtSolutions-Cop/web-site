@@ -40,9 +40,140 @@
   100% { transform: translateX(-50%); }
 }
 
+/* --- FRANJA CON FONDO DE PUNTOS "</>" (ShapeWaves) ---
+ * Texto y cifras a la izquierda; el "</>" de puntos queda libre a la derecha. */
+.waveBand {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: 520px;
+  border-radius: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--glass-border-dark);
+  background: #f4f4f4; /* respaldo si el navegador no soporta WebGPU */
+}
+
+/* La animación ocupa la mitad derecha (+ un poco), fundida hacia el texto */
+.waveBg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 62%;
+  z-index: 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 30%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%);
+}
+
+.waveContent {
+  position: relative;
+  z-index: 2;
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2.5rem, 5vw, 4rem) clamp(1.75rem, 4.5vw, 4rem);
+}
+
+.waveStage {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-red);
+  color: var(--color-red);
+  font-family: monospace;
+  font-size: 0.95rem;
+}
+
+.blink {
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.waveTitle {
+  margin: 1.4rem 0 1rem;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.waveTitle span {
+  color: var(--color-red);
+}
+
+.waveText {
+  max-width: 480px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.waveBand .statsGrid {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 480px;
+  margin: 2rem 0 0;
+}
+
+.waveBand .statItem {
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.15rem 1.4rem;
+}
+
+.waveBand .statItem:nth-child(3) {
+  border-left: none;
+}
+
+.waveBand .statItem:nth-child(n + 3) {
+  border-top: 1px solid var(--glass-border-dark);
+}
+
+.waveBand .statValue {
+  font-size: 1.7rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .waveBand {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .waveContent {
+    padding: 2.25rem 1.5rem 0;
+  }
+
+  /* En celular el "</>" va debajo del texto */
+  .waveBg {
+    top: auto;
+    width: 100%;
+    height: 300px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 35%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 35%);
+  }
+
+  .waveStage {
+    height: 280px;
+  }
+}
+
 /* --- CIFRAS --- */
 .statsGrid {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1000px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -398,5 +529,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marqueeTrack { animation: none; }
+  .marqueeTrack,
+  .blink { animation: none; }
 }

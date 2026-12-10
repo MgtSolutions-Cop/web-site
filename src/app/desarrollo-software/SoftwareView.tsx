@@ -29,6 +29,7 @@ import { FaNodeJs } from 'react-icons/fa';
 import { SiPostgresql, SiSupabase } from 'react-icons/si';
 import Iridescence from '@/components/Iridescence';
 import OrbitImages from '@/componentsReact/OrbitImages';
+import ShapeWaves from '@/componentsReact/ShapeWaves';
 import BuildAnimation from './BuildAnimation';
 import g from '../gestion-documental/gestion.module.css';
 import s from './software.module.css';
@@ -406,15 +407,62 @@ export default function SoftwareView() {
         </div>
       </section>
 
-      {/* ===== CIFRAS ===== */}
-      <section className={`${g.heroSection} ${g.reveal}`} data-reveal="true" aria-label="Cifras">
-        <div className={s.statsGrid}>
-          {STATS.map((st) => (
-            <div key={st.label} className={s.statItem}>
-              <span className={s.statValue}>{st.value}</span>
-              <span className={s.statLabel}>{st.label}</span>
+      {/* ===== FRANJA "</>" CON FONDO DE PUNTOS + CIFRAS ===== */}
+      <section className={`${g.heroSection} ${g.reveal}`} data-reveal="true" aria-labelledby="sw-band-title">
+        <div className={s.waveBand}>
+          <div className={s.waveBg} aria-hidden="true">
+            <ShapeWaves
+              text="</>"
+              fontFamily='"Century Gothic", system-ui, sans-serif'
+              fontWeight={700}
+              textSize={0.6}
+              shapes="mixed"
+              cellSize={10}
+              dotSize={0.75}
+              color="#9a9a9a"
+              hoverColor="#5c1219"
+              backgroundColor="#f4f4f4"
+              speed={1}
+              scale={1}
+              contrast={1}
+              brightness={0.4}
+              flow={0}
+              direction={0}
+              fade={0.25}
+              interactive={true}
+              splashRadius={40}
+              splashStrength={0.4}
+              glow={0}
+              intro={true}
+              introDuration={1.6}
+              paused={false}
+            />
+          </div>
+
+          <div className={s.waveContent}>
+            <span className={s.statusBadge}>
+              <span className={s.blink}>_</span> Compilando soluciones
+            </span>
+            <h2 id="sw-band-title" className={s.waveTitle}>
+              Si lo puedes imaginar, <span>lo podemos programar.</span>
+            </h2>
+            <p className={s.waveText}>
+              No nos cerramos a la banda: plataformas, productos SaaS, integraciones y
+              automatizaciones construidas sobre tu operación real.
+            </p>
+
+            <div className={s.statsGrid}>
+              {STATS.map((st) => (
+                <div key={st.label} className={s.statItem}>
+                  <span className={s.statValue}>{st.value}</span>
+                  <span className={s.statLabel}>{st.label}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          {/* Espacio libre donde se ve el "</>" de puntos (pasa el mouse para moverlo) */}
+          <div className={s.waveStage} aria-hidden="true" />
         </div>
       </section>
 
