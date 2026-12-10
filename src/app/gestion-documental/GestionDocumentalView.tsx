@@ -21,6 +21,7 @@ import {
   LuShieldCheck,
 } from 'react-icons/lu';
 import Iridescence from '@/components/Iridescence';
+import ShelfAnimation from './ShelfAnimation';
 import styles from './gestion.module.css';
 
 interface InstrumentItem {
@@ -279,7 +280,7 @@ const FAQS = [
 export default function GestionDocumentalView() {
   const [selectedInstrumentCode, setSelectedInstrumentCode] = useState<string>(INSTRUMENTS[0].code);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const pageRef = useRef<HTMLElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   const activeInstrument =
     INSTRUMENTS.find((item) => item.code === selectedInstrumentCode) ?? INSTRUMENTS[0];
@@ -319,7 +320,7 @@ export default function GestionDocumentalView() {
   }, []);
 
   return (
-    <main ref={pageRef} className={styles.pageWrapper}>
+    <div ref={pageRef} className={styles.pageWrapper}>
       {/* =========================================================
           BLOQUE 1: HERO TARJETA GLASS CON DOBLE CTA
          ========================================================= */}
@@ -362,22 +363,9 @@ export default function GestionDocumentalView() {
               </div>
             </div>
 
-            <aside className={styles.heroMetricsCard} aria-label="Enfoque clave">
+            <aside className={`${styles.heroMetricsCard} ${styles.heroShelfCard}`} aria-label="Qué protegemos en tu operación">
               <span className={styles.metricsLabel}>Qué protegemos en tu operación</span>
-              <ul className={styles.metricsList}>
-                <li>
-                  <strong>1. Instrumentos Normativos</strong>
-                  <span>Alineación técnica con Ley General de Archivos, TRD, TVD, PGD y FURAG.</span>
-                </li>
-                <li>
-                  <strong>2. Archivo Físico Controlado</strong>
-                  <span>Inventarios FUID verificables, foliación técnica y trazabilidad real.</span>
-                </li>
-                <li>
-                  <strong>3. Digitalización Certificada</strong>
-                  <span>Expedientes PDF/A con OCR, metadatos y preservación a largo plazo.</span>
-                </li>
-              </ul>
+              <ShelfAnimation />
             </aside>
           </div>
         </div>
@@ -481,11 +469,18 @@ export default function GestionDocumentalView() {
               <article key={service.title} className={styles.serviceCard}>
                 {/* Imagen de cabecera por tarjeta (coloca tus fotos en /public/gestion/) */}
                 <div className={styles.serviceMedia}>
+                  {/* Respaldo visual mientras no exista la foto en /public/gestion/ */}
+                  <div className={styles.serviceMediaFallback} aria-hidden="true">
+                    <Icon size={64} />
+                  </div>
                   <img
                     src={service.image}
                     alt={service.imageAlt}
                     className={styles.serviceImg}
                     loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                   />
                   <div className={styles.serviceMediaOverlay} aria-hidden="true" />
                   <span className={styles.servicePillarBadge}>{service.pillar}</span>
@@ -792,6 +787,6 @@ export default function GestionDocumentalView() {
             </div>
         </div>
         </section>
-    </main>
+    </div>
   );
 }
