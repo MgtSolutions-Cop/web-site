@@ -1,0 +1,37 @@
+# Despliegue automático a producción (VPS) en cada push a main.
+# La lógica vive en el VPS (/srv/mgdbitforge/deploy.sh): compila en una release nueva y,
+# si el build o el health check fallan, deja la versión anterior en línea.
+# La llave VPS_SSH_KEY solo puede ejecutar ese script (comando forzado en el servidor).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Desplegar en el VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy -p "$VPS_PORT" \
+            -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            deploy@"$VPS_HOST"
+
+      - name: Verificar el sitio
+        run: curl -fsS -o /dev/null --retry 5 --retry-delay 3 --retry-all-errors https://www.mgdbitforge.cloud/
