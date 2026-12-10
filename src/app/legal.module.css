@@ -1,77 +1,105 @@
-/* src/app/legal.module.css */
+/* src/app/legal.module.css — paleta clara (glass), compartido por Privacidad y Términos */
 
 .container {
-    background-color: #050505; /* Fondo oscuro MGD */
-    color: #e0e0e0;
-    min-height: 100vh;
-    padding: 8rem 2rem 4rem 2rem; /* Espacio arriba para el Navbar */
-    font-family: inherit;
-  }
-  
-  .contentWrapper {
-    max-width: 800px; /* Ancho de lectura cómodo */
-    margin: 0 auto;
-  }
-  
-  .header {
-    margin-bottom: 4rem;
-    border-bottom: 1px solid #222;
-    padding-bottom: 2rem;
-  }
-  
-  .title {
-    font-size: 2.5rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
-    color: white;
-  }
-  
-  .lastUpdate {
-    color: #666;
-    font-size: 0.9rem;
-    font-family: monospace;
-  }
-  
-  .section {
-    margin-bottom: 3rem;
-  }
-  
-  .section h2 {
-    color: #9e1616; /* Rojo corporativo */
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    font-weight: 700;
-  }
-  
-  .section p {
-    line-height: 1.8;
-    color: #ccc;
-    margin-bottom: 1rem;
-    font-size: 1rem;
-  }
-  
-  .section ul {
-    list-style: disc;
-    padding-left: 20px;
-    margin-bottom: 1rem;
-    color: #ccc;
-  }
-  
-  .section li {
-    margin-bottom: 0.5rem;
-    line-height: 1.6;
-  }
-  
-  .backLink {
-    display: inline-block;
-    margin-top: 2rem;
-    color: #fff;
-    text-decoration: none;
-    border-bottom: 1px solid #9e1616;
-    padding-bottom: 2px;
-    transition: color 0.2s;
-  }
-  
-  .backLink:hover {
-    color: #9e1616;
-  }
+  width: 100%;
+  min-height: 100vh;
+  padding: 108px clamp(14px, 3.6vw, 52px) clamp(3rem, 6vw, 5rem);
+  font-family: inherit;
+}
+
+.contentWrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4.5vw, 3.75rem);
+  border-radius: clamp(24px, 3vw, 38px);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 20px 52px rgba(34, 34, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.header {
+  margin-bottom: 2.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--glass-border-dark);
+}
+
+.title {
+  font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+  color: var(--color-text-dark);
+}
+
+.lastUpdate {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-red-soft);
+  color: var(--color-red);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section h2 {
+  color: var(--color-red);
+  font-size: 1.3rem;
+  margin-bottom: 0.85rem;
+  font-weight: 700;
+}
+
+.section p {
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.section strong {
+  color: var(--color-text-dark);
+}
+
+.section ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+}
+
+.section li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.section li::marker {
+  color: var(--color-red);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-red);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(92, 18, 25, 0.24);
+  transition:
+    background var(--transition-smooth),
+    transform var(--transition-smooth);
+}
+
+.backLink:hover {
+  background: var(--color-red-hover);
+  transform: translateY(-2px);
+}

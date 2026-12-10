@@ -2,12 +2,12 @@ import Link from 'next/link';
 import styles from '../legal.module.css';
 
 export const metadata = {
-  title: 'Términos y Condiciones | MGD Bitforge',
+  title: 'Términos y Condiciones',
 };
 
 export default function TerminosPage() {
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       <div className={styles.contentWrapper}>
         
         <div className={styles.header}>
@@ -63,6 +63,6 @@ export default function TerminosPage() {
         <Link href="/" className={styles.backLink}>← Volver al Inicio</Link>
 
       </div>
-    </main>
+    </div>
   );
 }

@@ -143,10 +143,24 @@ function ContactFormContent() {
               </div>
 
               <div className={styles.inputGroup} ref={dropdownRef}>
-                <label>¿Qué servicio te interesa?</label>
-                <div 
-                  className={`${styles.customSelectTrigger} ${isDropdownOpen ? styles.open : ''}`} 
+                <label id="service-label">¿Qué servicio te interesa?</label>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  aria-haspopup="listbox"
+                  aria-expanded={isDropdownOpen}
+                  aria-labelledby="service-label"
+                  className={`${styles.customSelectTrigger} ${isDropdownOpen ? styles.open : ''}`}
                   onClick={() => !isLoading && setIsDropdownOpen(!isDropdownOpen)}
+                  onKeyDown={(e) => {
+                    if (isLoading) return;
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setIsDropdownOpen((open) => !open);
+                    } else if (e.key === 'Escape') {
+                      setIsDropdownOpen(false);
+                    }
+                  }}
                 >
                   <span className={!formData.service ? styles.placeholderText : ''}>
                     {getSelectedLabel()}
@@ -155,10 +169,12 @@ function ContactFormContent() {
                 </div>
 
                 {isDropdownOpen && (
-                  <div className={styles.customOptionsList}>
+                  <div className={styles.customOptionsList} role="listbox" aria-labelledby="service-label">
                     {serviceOptions.map((option) => (
-                      <div 
+                      <div
                         key={option.value}
+                        role="option"
+                        aria-selected={formData.service === option.value}
                         className={`${styles.customOption} ${formData.service === option.value ? styles.selected : ''}`}
                         onClick={() => handleSelectService(option.value)}
                       >
@@ -175,13 +191,13 @@ function ContactFormContent() {
               </div>
 
               {/* Mensaje de error si falla */}
-              {errorMessage && <p style={{color: 'red', marginTop: '10px'}}>{errorMessage}</p>}
+              {errorMessage && <p className={styles.errorText} role="alert">{errorMessage}</p>}
 
               <button type="submit" className={styles.submitBtn} disabled={isLoading}>
                 {isLoading ? (
-                  <span style={{display:'flex', alignItems:'center', gap:'10px'}}>
-                    <LuLoader className="spin" /> Enviando...
-                  </span>
+                  <>
+                    <LuLoader className={styles.spin} aria-hidden="true" /> Enviando...
+                  </>
                 ) : (
                   "Enviar Solicitud"
                 )}
@@ -197,7 +213,7 @@ function ContactFormContent() {
 
 export default function Contact() {
   return (
-    <Suspense fallback={<div style={{padding: '4rem', textAlign:'center', color:'white'}}>Cargando formulario...</div>}>
+    <Suspense fallback={<div className={styles.loadingFallback}>Cargando formulario...</div>}>
       <ContactFormContent />
     </Suspense>
   );

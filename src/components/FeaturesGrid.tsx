@@ -4,14 +4,15 @@ export default function FeaturesGrid() {
   return (
     <section className={styles.section}>
       <div className={styles.header}>
-        <h2 className={styles.heading}>¿Por qué MGD Bitforge?</h2>
+        <span className={styles.eyebrow}>Por qué elegirnos</span>
+        <h2 className={styles.heading}>¿Por qué <span>MGD Bitforge</span>?</h2>
         <p className={styles.subheading}>Fusionamos seguridad legal con potencia tecnológica.</p>
       </div>
 
       <div className={styles.grid}>
         
-        {/* CAJA 1: GRANDE (Seguridad) */}
-        <div className={`${styles.card} ${styles.colSpan2}`}>
+        {/* CAJA 1: GRANDE (Seguridad) — destacada en vinotinto */}
+        <div className={`${styles.card} ${styles.cardAccent} ${styles.colSpan2}`}>
           <div className={styles.cardContent}>
             <div className={styles.icon}><LuLockKeyhole /></div>
             <h3>Custodia Blindada</h3>

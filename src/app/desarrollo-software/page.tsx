@@ -13,7 +13,7 @@ import OrbitImages from '@/componentsReact/OrbitImages';
 import styles from './software.module.css';
 
 export const metadata: Metadata = {
-  title: 'Desarrollo de Software y Prometeo SGD | MGD Bitforge',
+  title: 'Desarrollo de Software y Prometeo SGD',
   description: 'Fábrica de software a la medida y creadores de Prometeo: El sistema de gestión documental moderno que reemplaza a los tradicionales.',
 };
 

@@ -1,111 +1,187 @@
-.section {
-    background-color: #470808; /* Casi negro, para seguir el tono dark */
-    padding: 6rem 2rem;
-    color: white;
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .header {
-    text-align: center;
-    margin-bottom: 4rem;
-    max-width: 600px;
-  }
-  
-  .heading {
-    font-size: 3rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
-    background: linear-gradient(to right, #fff, #666);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent; /* Efecto de texto degradado */
-  }
-  
-  .subheading {
-    color: #888;
-    font-size: 1.1rem;
-  }
-  
-  /* --- LA GRILLA (BENTO) --- */
-  .grid {
-    display: grid;
-    /* Esto crea 3 columnas de igual ancho automáticamente */
-    grid-template-columns: repeat(3, 1fr); 
-    /* Espacio entre tarjetas */
-    gap: 1.5rem; 
-    max-width: 1000px;
-    width: 100%;
-  }
-  
-  /* --- LAS TARJETAS --- */
- /* FeaturesGrid.module.css */
+/* src/components/FeaturesGrid.module.css — paleta clara (glass) */
 
-/* FeaturesGrid.module.css - VERSIÓN DE ALTO RENDIMIENTO */
+.section {
+  width: 100%;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(24px, 3.6vw, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.eyebrow {
+  padding: 0.36rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-red-soft);
+  color: var(--color-red);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.heading {
+  font-size: clamp(1.85rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--color-text-dark);
+}
+
+.heading span {
+  color: var(--color-red);
+}
+
+.subheading {
+  color: var(--color-text-muted);
+  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+}
+
+/* --- GRILLA BENTO --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  max-width: 1100px;
+  width: 100%;
+}
 
 .card {
-  background-color: #111;
-  border: 1px solid #222;
-  border-radius: 20px;
-  padding: 2rem;
   position: relative;
   overflow: hidden;
+  min-height: 240px;
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 250px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-smooth);
+}
 
-  /* OPTIMIZACIÓN CLAVE */
-  transition: transform 0.2s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
-  will-change: transform; /* Prepara la GPU */
-  transform: translateZ(0); /* Hack para activar aceleración de hardware */
+/* Brillo vinotinto sutil en la esquina */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(92, 18, 25, 0.1) 0%, rgba(92, 18, 25, 0) 70%);
+  pointer-events: none;
+  transition: transform var(--transition-smooth);
 }
 
 .card:hover {
-  transform: translateY(-4px); /* Movimiento más corto es más rápido */
-  border-color: #444;
-  /* Sombra más pequeña y opaca es más fácil de renderizar */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); 
+  transform: translateY(-4px);
+  border-color: var(--glass-border-red);
+  box-shadow: var(--glass-shadow-hover);
 }
-  
-  /* --- CLASES DE TAMAÑO --- */
-  /* Esta clase hace que una tarjeta ocupe 2 espacios de ancho */
+
+.card:hover::before {
+  transform: scale(1.25);
+}
+
+/* Tarjeta destacada en vinotinto */
+.cardAccent {
+  background: var(--glass-bg-red);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.cardAccent::before {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.cardAccent:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.colSpan2 {
+  grid-column: span 2;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: var(--color-red-soft);
+  color: var(--color-red);
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  color: var(--color-text-dark);
+}
+
+.card p {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.cardAccent .icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+}
+
+.cardAccent h3 {
+  color: var(--color-white);
+}
+
+.cardAccent p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .section {
+    padding-inline: 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
   .colSpan2 {
-    grid-column: span 2;
+    grid-column: span 1;
   }
-  
-  /* --- CONTENIDO --- */
-  .icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
+
+  .card {
+    min-height: 200px;
   }
-  
-  .card h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before {
+    transition: none;
   }
-  
-  .card p {
-    font-size: 0.95rem;
-    color: #aaa;
-    line-height: 1.5;
-  }
-  
-  /* --- RESPONSIVE --- */
-  @media (max-width: 768px) {
-    .grid {
-      grid-template-columns: 1fr; /* En móvil, todo a 1 sola columna */
-    }
-    
-    .colSpan2 {
-      grid-column: span 1; /* Pierden el poder de ocupar 2 espacios */
-    }
-    
-    .heading {
-      font-size: 2rem;
-    }
-  }
+}

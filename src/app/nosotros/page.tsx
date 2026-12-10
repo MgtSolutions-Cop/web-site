@@ -4,16 +4,16 @@ import { LuUsers, LuTarget, LuFingerprint, LuBriefcase, LuArrowRight, LuRocket }
 import styles from './nosotros.module.css';
 
 export const metadata: Metadata = {
-  title: 'Sobre Nosotros | MGD Bitforge',
+  title: 'Sobre Nosotros',
   description: 'Conoce a MGD Bitforge: Una empresa colombiana que fusiona la experiencia en gestión documental con la innovación del desarrollo de software.',
 };
 
 export default function NosotrosPage() {
   return (
-    <main className={styles.mainContainer}>
+    <div className={styles.mainContainer}>
       
       {/* --- HERO: LA IDENTIDAD --- */}
-      <section className={styles.hero}>
+      <section className={`${styles.glass} ${styles.hero}`}>
         <div className={styles.heroContent}>
           <span className={styles.label}>NUESTRA ESENCIA</span>
           <h1 className={styles.title}>Más que código y papel. <br />Somos <span className={styles.redText}>Arquitectos de Orden</span>.</h1>
@@ -56,7 +56,7 @@ export default function NosotrosPage() {
       </section>
 
       {/* --- NUESTROS PILARES (VALORES) --- */}
-      <section className={styles.valuesSection}>
+      <section className={`${styles.glass} ${styles.valuesSection}`}>
         <h2 className={styles.sectionTitle}>Nuestros Pilares</h2>
         
         <div className={styles.valuesGrid}>
@@ -66,7 +66,7 @@ export default function NosotrosPage() {
             <LuFingerprint className={styles.valueIcon} />
             <h3>Identidad Única</h3>
             <p>
-              No creemos en las soluciones "talla única". Entendemos que cada entidad tiene un ADN distinto y diseñamos estrategias a la medida de sus necesidades.
+              No creemos en las soluciones &ldquo;talla única&rdquo;. Entendemos que cada entidad tiene un ADN distinto y diseñamos estrategias a la medida de sus necesidades.
             </p>
           </div>
 
@@ -119,7 +119,7 @@ export default function NosotrosPage() {
       </section>
 
       {/* --- CTA FINAL --- */}
-      <section className={styles.ctaSection}>
+      <section className={`${styles.glass} ${styles.ctaSection}`}>
         <div className={styles.ctaContent}>
           <h2>¿Listo para trabajar con nosotros?</h2>
           <p>Hablemos de cómo podemos transformar tu organización.</p>
@@ -129,6 +129,6 @@ export default function NosotrosPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

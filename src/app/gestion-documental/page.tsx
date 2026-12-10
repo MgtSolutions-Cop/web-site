@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import GestionDocumentalView from './GestionDocumentalView';
 
 export const metadata: Metadata = {
-  title: 'Consultoría en Gestión Documental y Archivo | MGD Bitforge',
+  title: 'Consultoría en Gestión Documental y Archivo',
   description:
     'Asesoría experta en TRD, TVD, PGD, PINAR, organización de fondos acumulados, digitalización certificada y normativa AGN en Colombia para entidades públicas y empresas.',
   keywords: [

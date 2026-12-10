@@ -2,12 +2,12 @@ import Link from 'next/link';
 import styles from '../legal.module.css'; // Importamos el estilo compartido
 
 export const metadata = {
-  title: 'Política de Privacidad | MGD Bitforge',
+  title: 'Política de Privacidad',
 };
 
 export default function PrivacidadPage() {
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       <div className={styles.contentWrapper}>
         
         <div className={styles.header}>
@@ -18,7 +18,7 @@ export default function PrivacidadPage() {
         <section className={styles.section}>
           <h2>1. Responsable del Tratamiento</h2>
           <p>
-            <strong>MGD BITFORGE</strong> (en adelante, "La Empresa"), con domicilio en Bogotá D.C., Colombia, es la responsable del tratamiento de los datos personales recolectados a través de este sitio web.
+            <strong>MGD BITFORGE</strong> (en adelante, &ldquo;La Empresa&rdquo;), con domicilio en Bogotá D.C., Colombia, es la responsable del tratamiento de los datos personales recolectados a través de este sitio web.
           </p>
           <p>
             Correo de contacto: <strong>contacto@mgdbitforge.cloud</strong>
@@ -59,6 +59,6 @@ export default function PrivacidadPage() {
         <Link href="/" className={styles.backLink}>← Volver al Inicio</Link>
 
       </div>
-    </main>
+    </div>
   );
 }
