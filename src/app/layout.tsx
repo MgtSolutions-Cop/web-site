@@ -4,6 +4,7 @@ import {Montserrat} from "next/font/google";
 import "./globals.css";
 // IMPORTANTE: Asegúrate que la ruta sea correcta y la N mayúscula si tu archivo empieza con mayúscula
 import Navbar from "@/components/navbar"; 
+import PageTransition from "@/components/PageTransition";
 //La configuramos (latin es para caracteres occidentales)
 const montserrat = Montserrat({ 
   subsets: ["latin"],
@@ -54,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;  
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" data-scroll-behavior="smooth">
       <body className={montserrat.className}>
       <JsonLd />
         {/* El Navbar va AQUÍ, fuera del children */}
@@ -64,6 +65,9 @@ export default function RootLayout({
         <main>
             {children}
         </main>
+
+        {/* Cortina en franjas al cambiar de página */}
+        <PageTransition />
       </body>
     </html>
   );
